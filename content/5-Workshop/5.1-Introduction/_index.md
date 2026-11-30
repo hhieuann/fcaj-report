@@ -48,10 +48,10 @@ The team drew the diagram by hand in draw.io (drawn by Nhân, version of 28/11) 
 **Browsing and sign-in (steps 1–5)**
 
 1. The customer opens the site over HTTPS through **Amazon CloudFront**. On prod, **AWS WAF** filters requests first.
-2. Static files come from a private **Amazon S3** bucket that only CloudFront can read (OAC). A CloudFront Function handles single-page routes; the product list is cached for 60 seconds.
+2. Static files come from a private **Amazon S3** bucket that only CloudFront can read (OAC). Product images uploaded by the admin go straight from the browser to a second private S3 bucket with a short-lived presigned POST issued by the catalog-admin Lambda, and are served through the same CloudFront (`/product-images/*`, OAC). A CloudFront Function handles single-page routes; the product list is cached for 60 seconds.
 3. The customer signs up and signs in directly with **Amazon Cognito**. A Pre sign-up trigger checks the username is unique; a Post confirmation trigger revokes all old sessions after a password reset.
 4. Calls to `/api/*` go to **Amazon API Gateway** (HTTP API), which checks the Cognito JWT on routes that need sign-in.
-5. API Gateway routes to **AWS Lambda**, one function per module: catalog, cart, account, ordering, ordering-admin, events, recommendation.
+5. API Gateway routes to **AWS Lambda**, one function per module: catalog, cart, account, ordering, ordering-admin, catalog-admin, events, recommendation.
 
 **Ordering (steps 6–9)**
 

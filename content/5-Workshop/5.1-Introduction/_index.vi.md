@@ -48,10 +48,10 @@ Sơ đồ do nhóm tự vẽ trên draw.io (Nhân vẽ, bản 28/11), đối chi
 **Xem hàng và đăng nhập (bước 1–5)**
 
 1. Khách mở web qua **Amazon CloudFront** bằng HTTPS. Ở prod, **AWS WAF** lọc truy cập trước.
-2. File tĩnh lấy từ bucket **Amazon S3** private, chỉ CloudFront đọc được (OAC). Một CloudFront Function lo đường dẫn của web một trang; danh sách sản phẩm được cache 60 giây.
+2. File tĩnh lấy từ bucket **Amazon S3** private, chỉ CloudFront đọc được (OAC). Ảnh sản phẩm admin tải lên đi thẳng từ trình duyệt vào bucket S3 private thứ hai bằng vé presigned POST có hạn do Lambda catalog-admin cấp, rồi phục vụ qua cùng CloudFront (`/product-images/*`, OAC). Một CloudFront Function lo đường dẫn của web một trang; danh sách sản phẩm được cache 60 giây.
 3. Khách đăng ký, đăng nhập trực tiếp với **Amazon Cognito**. Trigger Pre sign-up kiểm username không trùng; trigger Post confirmation thu hồi mọi phiên cũ sau khi đặt lại mật khẩu.
 4. Lệnh gọi `/api/*` tới **Amazon API Gateway** (HTTP API), kiểm token JWT của Cognito ở các route cần đăng nhập.
-5. API Gateway chuyển tới **AWS Lambda**, mỗi module một hàm: catalog, cart, account, ordering, ordering-admin, events, recommendation.
+5. API Gateway chuyển tới **AWS Lambda**, mỗi module một hàm: catalog, cart, account, ordering, ordering-admin, catalog-admin, events, recommendation.
 
 **Đặt hàng (bước 6–9)**
 
