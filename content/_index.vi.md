@@ -11,6 +11,8 @@ chapter: false
 
 &emsp; **Họ và tên:** Nguyễn Hiếu An
 
+&emsp; **Số điện thoại:** 0886218316
+
 &emsp; **Email:** hieuannguyen2k6@gmail.com
 
 &emsp; **Trường:** Trường Đại học FPT TP.HCM

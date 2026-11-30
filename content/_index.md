@@ -11,6 +11,8 @@ chapter: false
 
 &emsp; **Full Name:** Nguyen Hieu An
 
+&emsp; **Phone:** 0886218316
+
 &emsp; **Email:** hieuannguyen2k6@gmail.com
 
 &emsp; **University:** FPT University, Ho Chi Minh City
