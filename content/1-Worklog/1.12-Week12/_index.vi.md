@@ -16,7 +16,7 @@ pre: " <b> 1.12. </b> "
 
 | Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
 |-----|-----------|--------------|-----------------|----------------|
-| 2 | - Làm việc tại văn phòng <br> - Thay ảnh sơ đồ trên Proposal, 5.1 bằng bản nhóm vẽ tay <br> - **Phát hành `v1.1.0` lên prod:** <br>&emsp; + Cắt `release/v1.1.0`, staging xanh <br>&emsp; + PR #584, tag, deploy (Hoàng duyệt) <br>&emsp; + Kiểm prod <br> - Merge 3 PR Dependabot <br> - Tự đánh giá, Chia sẻ, số điện thoại lên site | 30/11/2026 | 30/11/2026 | [Amazon S3 presigned POST](https://docs.aws.amazon.com/AmazonS3/latest/API/sigv4-HTTPPOSTConstructPolicy.html) <br> [GitHub deployment environments](https://docs.github.com/en/actions/managing-workflow-runs-and-deployments/managing-deployments/managing-environments-for-deployment) |
+| 2 | - Làm việc tại văn phòng <br> - Thay ảnh sơ đồ trên Proposal, 5.1 bằng bản nhóm vẽ tay <br> - **Phát hành `v1.1.0` lên prod:** <br>&emsp; + Cắt `release/v1.1.0`, staging xanh <br>&emsp; + PR #584, tag, deploy (Hoàng duyệt) <br>&emsp; + Kiểm prod <br> - Merge 3 PR Dependabot <br> - Tự đánh giá, Chia sẻ, số điện thoại lên site <br> - Kiểm sơ đồ Nhân thêm bucket ảnh, thay file nộp và ảnh trên site <br> - **Nộp Workshop trên FCAJ Portal** | 30/11/2026 | 30/11/2026 | [Amazon S3 presigned POST](https://docs.aws.amazon.com/AmazonS3/latest/API/sigv4-HTTPPOSTConstructPolicy.html) <br> [GitHub deployment environments](https://docs.github.com/en/actions/managing-workflow-runs-and-deployments/managing-deployments/managing-environments-for-deployment) |
 
 ### Chi tiết công việc:
 
@@ -32,9 +32,12 @@ pre: " <b> 1.12. </b> "
   * Trước khi duyệt, merge 3 PR Dependabot (#581, #582, #583) vào `develop`, deploy dev xanh; không đụng nhánh release.
 * **Sơ đồ phải khớp prod mới:** `v1.1.0` thêm bucket ảnh S3, behavior `/product-images/*` của CloudFront và Lambda admin sản phẩm, sơ đồ đã nộp chưa có. Không dùng AI vẽ thêm vào sơ đồ chính (luật FCAJ, góp ý mentor; ô chèn bằng code để lại ID khác draw.io); gửi Nhân 6 bước vẽ tay thêm trên draw.io, có file thì nộp lại `.xml` (lần 2/3).
 * **Phần cá nhân của báo cáo:** soạn mẫu Tự đánh giá theo bố cục template trên site của Hoàng (bảng 12 tiêu chí đánh dấu Tốt, Khá, Trung bình, mục Cần cải thiện), kèm gợi ý dẫn chứng; An tự đánh dấu và viết, Claude chỉ sửa chính tả, dịch bản tiếng Anh, đưa lên site. Đưa phần Chia sẻ, đóng góp ý kiến An viết lên site, thêm số điện thoại vào trang đầu.
+* **Sơ đồ có bucket ảnh (Nhân vẽ tay):** kiểm file mới: 238/240 ô có ID do draw.io sinh (2 ô còn lại là ô gốc `0`, `1`); đủ icon S3 thứ hai "Product images, OAC", mũi tên CloudFront `/product-images/*, OAC`, ô `catalog-admin` nối bucket bằng "Presigned POST", mũi tên trình duyệt "Upload image (presigned POST)", câu thêm cuối bước 2 (không đánh lại số); render lại thấy không có gì đè nhau. Thay `black-magic-architecture.xml` (bản 28/11 cất vào archive), ảnh sơ đồ ở Proposal và 5.1; summary và 5.1 thêm đường tải ảnh ở bước 2, `catalog-admin` ở bước 5, `v1.1.0` ở mục phát hành, bỏ câu "phát hành sau khi chấm" ở Future work. Nhắn Hoàng, Nhân chép lại Proposal và 5.1.
+* **Nộp Workshop trên FCAJ Portal:** tên "Black Magic (shop-ai): Serverless e-commerce with AI product recommendations on AWS", link site báo cáo, link prod, repo, Event Proof ngày 26/09; thời gian 14/09–14/12/2026; Category "Certification Prep" vì kỳ này là OJT của trường FPT, cần chứng chỉ. Trạng thái Pending Review.
 
 ### Kết quả đạt được tuần 12:
 
 * **`v1.1.0` lên prod ngày 30/11:** admin quản lý sản phẩm, tải ảnh, ảnh sản phẩm demo, trang Hàng mới về, logo mới.
 * Báo cáo đủ 7 phần theo template, sơ đồ trên site là bản nhóm vẽ tay.
-* Còn lại: sơ đồ thêm bucket ảnh và nộp lại `.xml`, mỗi người nộp link Workshop trên FCAJ Portal, sửa #571.
+* **Đã nộp Workshop trên FCAJ Portal ngày 30/11**; sơ đồ đã có bucket ảnh, khớp prod `v1.1.0`.
+* Còn lại: nộp lại FCAJ Submission (lần 2/3) với sơ đồ mới, Hoàng và Nhân chép phần nhóm rồi nộp link, sửa #571.

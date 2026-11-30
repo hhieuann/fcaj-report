@@ -16,7 +16,7 @@ pre: " <b> 1.12. </b> "
 
 | Day | Task | Start Date | Completion Date | Reference Material |
 |-----|------|------------|-----------------|--------------------|
-| 2 | - Worked at the office <br> - Replaced the diagram image on the Proposal and 5.1 with the team's hand-drawn one <br> - **Released `v1.1.0` to prod:** <br>&emsp; + Cut `release/v1.1.0`, staging green <br>&emsp; + PR #584, tag, deploy (Hoàng approved) <br>&emsp; + Checked prod <br> - Merged 3 Dependabot PRs <br> - Self-Assessment, Feedback and phone number on the site | 30/11/2026 | 30/11/2026 | [Amazon S3 presigned POST](https://docs.aws.amazon.com/AmazonS3/latest/API/sigv4-HTTPPOSTConstructPolicy.html) <br> [GitHub deployment environments](https://docs.github.com/en/actions/managing-workflow-runs-and-deployments/managing-deployments/managing-environments-for-deployment) |
+| 2 | - Worked at the office <br> - Replaced the diagram image on the Proposal and 5.1 with the team's hand-drawn one <br> - **Released `v1.1.0` to prod:** <br>&emsp; + Cut `release/v1.1.0`, staging green <br>&emsp; + PR #584, tag, deploy (Hoàng approved) <br>&emsp; + Checked prod <br> - Merged 3 Dependabot PRs <br> - Self-Assessment, Feedback and phone number on the site <br> - Checked Nhân's diagram with the image bucket, replaced the submission file and site images <br> - **Submitted the Workshop on the FCAJ Portal** | 30/11/2026 | 30/11/2026 | [Amazon S3 presigned POST](https://docs.aws.amazon.com/AmazonS3/latest/API/sigv4-HTTPPOSTConstructPolicy.html) <br> [GitHub deployment environments](https://docs.github.com/en/actions/managing-workflow-runs-and-deployments/managing-deployments/managing-environments-for-deployment) |
 
 ### Work details:
 
@@ -32,9 +32,12 @@ pre: " <b> 1.12. </b> "
   * Before the approval, merged 3 Dependabot PRs (#581, #582, #583) into `develop`, dev deploy green; the release branch was not touched.
 * **The diagram must match the new prod:** `v1.1.0` adds an S3 image bucket, a CloudFront `/product-images/*` behavior and the admin product Lambda, which the submitted diagram does not have. No AI drawing on the main diagram (FCAJ rules, mentor feedback; cells inserted by code keep IDs unlike draw.io's); sent Nhân 6 steps to add them by hand in draw.io, then the `.xml` is resubmitted (attempt 2 of 3).
 * **Personal parts of the report:** prepared a Self-Assessment form following the template layout on Hoàng's site (12 criteria marked Good, Fair, Average, and Areas for Improvement) with evidence hints; An marked and wrote it himself, Claude only fixed spelling, translated it to English and published it. Published An's Sharing and Feedback and added the phone number to the first page.
+* **Diagram with the image bucket (drawn by Nhân by hand):** checked the new file: 238/240 cells have draw.io-generated IDs (the other 2 are the root cells `0`, `1`); it has the second S3 icon "Product images, OAC", the CloudFront arrow `/product-images/*, OAC`, the `catalog-admin` box linked to the bucket with "Presigned POST", the browser arrow "Upload image (presigned POST)", and the extra sentence at the end of step 2 (no renumbering); a fresh render shows nothing overlapping. Replaced `black-magic-architecture.xml` (the 28/11 version archived) and the diagram image on the Proposal and 5.1; the summary and 5.1 now describe the image upload in step 2, `catalog-admin` in step 5, `v1.1.0` under releases, and no longer say "released after grading" under future work. Asked Hoàng and Nhân to copy the Proposal and 5.1 again.
+* **Submitted the Workshop on the FCAJ Portal:** name "Black Magic (shop-ai): Serverless e-commerce with AI product recommendations on AWS", report site link, prod link, repo, Event Proof dated 26/09; period 14/09–14/12/2026; Category "Certification Prep" because this term is FPT University's OJT, which needs the certificate. Status Pending Review.
 
 ### Week 12 Achievements:
 
 * **`v1.1.0` on prod on 30/11:** admin product management, image upload, demo product images, New arrivals page, new logo.
 * The report has all 7 template parts; the site diagram is the team's hand-drawn version.
-* Remaining: add the image bucket to the diagram and resubmit the `.xml`, each member submits the Workshop link on the FCAJ Portal, fix #571.
+* **Workshop submitted on the FCAJ Portal on 30/11**; the diagram now has the image bucket and matches prod `v1.1.0`.
+* Remaining: resubmit the FCAJ Submission (attempt 2 of 3) with the new diagram, Hoàng and Nhân copy the team parts and submit their links, fix #571.
