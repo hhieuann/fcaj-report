@@ -43,7 +43,7 @@ Lab chạy trên **sandbox riêng của bạn** (`shop-sbx-<tên>`), không đ�
 
 ![Sơ đồ kiến trúc AWS của shop-ai, các bước đánh số 1–13](shop-ai-architecture.png)
 
-Sơ đồ dựng bản đầu với AI hỗ trợ, nhóm đối chiếu từng thành phần, mũi tên và quyền đọc/ghi bảng với code CDK rồi sửa lại. Toàn bộ ở vùng Singapore (`ap-southeast-1`), riêng AWS WAF của CloudFront ở `us-east-1`. Ba môi trường dev, staging, prod dùng chung một tài khoản, mỗi người làm lab có sandbox riêng.
+Sơ đồ do nhóm tự vẽ trên draw.io (Nhân vẽ, bản 28/11), đối chiếu từng thành phần, mũi tên và quyền đọc/ghi bảng với code CDK. Đây cũng là file `.xml` nhóm đã nộp. Toàn bộ ở vùng Singapore (`ap-southeast-1`), riêng AWS WAF của CloudFront ở `us-east-1`. Ba môi trường dev, staging, prod dùng chung một tài khoản, mỗi người làm lab có sandbox riêng.
 
 **Xem hàng và đăng nhập (bước 1–5)**
 
@@ -58,12 +58,12 @@ Sơ đồ dựng bản đầu với AI hỗ trợ, nhóm đối chiếu từng t
 6. Lambda ordering kiểm giá, trừ kho, bỏ món khỏi giỏ và ghi đơn `PENDING` trong **một giao dịch DynamoDB**, rồi gửi đơn vào hàng đợi **Amazon SQS**.
 7. Worker order-processor xác nhận đơn và gửi email qua **Amazon SES**. Lỗi 3 lần thì tin vào orders DLQ.
 8. Worker phát tin `order-confirmed` qua **Amazon SNS**; một hàng đợi SQS nhận tin để Lambda events-purchase ghi lượt mua đã ẩn danh (lỗi 5 lần vào events DLQ).
-9. Mỗi Lambda chỉ đọc/ghi đúng những bảng **Amazon DynamoDB** nó cần (7 bảng). Admin huỷ đơn thì hoàn kho trong cùng giao dịch.
+9. Mỗi Lambda chỉ đọc/ghi đúng những bảng **Amazon DynamoDB** nó cần (7 bảng); mã người dùng trong sự kiện được băm HMAC bằng khoá trong **SSM Parameter Store**. Admin huỷ đơn thì hoàn kho trong cùng giao dịch.
 
 **Gợi ý mỗi đêm (bước 10–11)**
 
-10. Lúc 02:00, **Amazon EventBridge Scheduler** gọi Lambda recs-pipeline (Python) đọc bảng sự kiện và sản phẩm, tính 3 loại gợi ý, ghi phiên bản mới vào bảng `recs` và chỉ đổi con trỏ `ACTIVE` khi qua ngưỡng chất lượng.
-11. Khi khách xem hàng, Lambda events ghi `VIEW`, `ADD_TO_CART` với mã người dùng đã băm HMAC (khoá trong **SSM Parameter Store**); Lambda recommendation chỉ đọc kết quả tính sẵn nên trang tải nhanh.
+10. Lúc 02:00, **Amazon EventBridge Scheduler** gọi Lambda recs-pipeline (Python).
+11. recs-pipeline đọc bảng sự kiện và sản phẩm, tính 3 loại gợi ý, ghi phiên bản mới vào bảng `recs` và chỉ đổi con trỏ `ACTIVE` khi hơn baseline. Khi khách xem hàng, Lambda events ghi `VIEW`, `ADD_TO_CART` với mã người dùng đã băm; Lambda recommendation chỉ đọc kết quả tính sẵn nên trang tải nhanh.
 
 **Vận hành (bước 12–13)**
 

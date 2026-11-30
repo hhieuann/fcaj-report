@@ -43,7 +43,7 @@ The lab runs in **your own sandbox** (`shop-sbx-<name>`) and does not touch the 
 
 ![shop-ai AWS architecture with steps numbered 1–13](shop-ai-architecture.png)
 
-The first draft of the diagram was made with AI assistance; the team checked every component, arrow and table read/write permission against the CDK code and corrected it. Everything runs in Singapore (`ap-southeast-1`), except the CloudFront AWS WAF in `us-east-1`. The dev, staging and prod environments share one account, and each lab user has their own sandbox.
+The team drew the diagram by hand in draw.io (drawn by Nhân, version of 28/11) and checked every component, arrow and table read/write permission against the CDK code. It is the same `.xml` file the team submitted. Everything runs in Singapore (`ap-southeast-1`), except the CloudFront AWS WAF in `us-east-1`. The dev, staging and prod environments share one account, and each lab user has their own sandbox.
 
 **Browsing and sign-in (steps 1–5)**
 
@@ -58,12 +58,12 @@ The first draft of the diagram was made with AI assistance; the team checked eve
 6. The ordering Lambda checks prices, decrements stock, removes items from the cart and writes a `PENDING` order in **one DynamoDB transaction**, then sends the order to an **Amazon SQS** queue.
 7. The order-processor worker confirms the order and sends the email through **Amazon SES**. After 3 failures the message goes to the orders DLQ.
 8. The worker publishes `order-confirmed` to **Amazon SNS**; an SQS queue receives it so the events-purchase Lambda records an anonymized purchase (events DLQ after 5 failures).
-9. Each Lambda reads and writes only the **Amazon DynamoDB** tables it needs (7 tables). Admin cancellation restores stock in the same transaction.
+9. Each Lambda reads and writes only the **Amazon DynamoDB** tables it needs (7 tables); user IDs in events are hashed with an HMAC key kept in **SSM Parameter Store**. Admin cancellation restores stock in the same transaction.
 
 **Nightly recommendations (steps 10–11)**
 
-10. At 02:00, **Amazon EventBridge Scheduler** invokes the recs-pipeline Lambda (Python), which reads the events and products tables, computes the 3 recommendation types, writes a new version to the `recs` table and only switches the `ACTIVE` pointer when the quality gate passes.
-11. While browsing, the events Lambda records `VIEW` and `ADD_TO_CART` with the user ID hashed with HMAC (key in **SSM Parameter Store**); the recommendation Lambda just reads precomputed results, so pages stay fast.
+10. At 02:00, **Amazon EventBridge Scheduler** invokes the recs-pipeline Lambda (Python).
+11. recs-pipeline reads the events and products tables, computes the 3 recommendation types, writes a new version to the `recs` table and switches the `ACTIVE` pointer only when it beats the baseline. While browsing, the events Lambda records `VIEW` and `ADD_TO_CART` with the hashed user ID; the recommendation Lambda just reads precomputed results, so pages load fast.
 
 **Operations (steps 12–13)**
 
