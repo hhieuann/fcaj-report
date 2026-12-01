@@ -6,7 +6,7 @@ chapter: false
 pre: " <b> 5.4. </b> "
 ---
 
-Chương này hướng dẫn làm lại luồng bán hàng của shop-ai: thêm vào giỏ, đặt hàng có `Idempotency-Key`, đơn đi qua hàng đợi SQS tới worker xác nhận và gửi email SES, khách huỷ đơn thì hoàn kho, admin chuyển trạng thái giao hàng. Trọng tâm là hai câu hỏi: **đơn có bị mất khi một phần hệ thống lỗi không**, và **bấm đặt hai lần có ra hai đơn không**. Cần làm xong 5.1 Introduction, 5.2 Prerequisite và 5.3 Hạ tầng trước: stack sandbox `shop-sbx-<tên>-api` và `shop-sbx-<tên>-web` đã deploy vào tài khoản của bạn. Trong chương này `<tên>` là tên bạn dùng ở `-c owner=<tên>` khi deploy.
+Chương này hướng dẫn làm lại luồng bán hàng của Black Magic: thêm vào giỏ, đặt hàng có `Idempotency-Key`, đơn đi qua hàng đợi SQS tới worker xác nhận và gửi email SES, khách huỷ đơn thì hoàn kho, admin chuyển trạng thái giao hàng. Trọng tâm là hai câu hỏi: **đơn có bị mất khi một phần hệ thống lỗi không**, và **bấm đặt hai lần có ra hai đơn không**. Cần làm xong 5.1 Introduction, 5.2 Prerequisite và 5.3 Hạ tầng trước: stack sandbox `shop-sbx-<tên>-api` và `shop-sbx-<tên>-web` đã deploy vào tài khoản của bạn. Trong chương này `<tên>` là tên bạn dùng ở `-c owner=<tên>` khi deploy.
 
 #### Mục tiêu
 

@@ -10,7 +10,7 @@ pre: " <b> 5. </b> "
 
 #### Tổng quan
 
-Workshop này hướng dẫn dựng lại **shop-ai (Black Magic)**, web bán laptop và linh kiện máy tính của nhóm, chạy hoàn toàn serverless trên AWS. Bạn sẽ deploy cả hệ thống vào tài khoản của mình bằng AWS CDK, rồi đi qua từng phần quan trọng:
+Workshop này hướng dẫn dựng lại **Black Magic**, web bán laptop và linh kiện máy tính của nhóm, chạy hoàn toàn serverless trên AWS. Bạn sẽ deploy cả hệ thống vào tài khoản của mình bằng AWS CDK, rồi đi qua từng phần quan trọng:
 
 - **Hạ tầng:** CloudFront làm cửa vào duy nhất cho web và API, S3 cho web tĩnh, Cognito cho đăng nhập, API Gateway kiểm JWT, Lambda và DynamoDB cho từng module.
 - **Đặt hàng không mất, không trùng:** một giao dịch DynamoDB, `Idempotency-Key`, hàng đợi SQS có DLQ, email qua SES.

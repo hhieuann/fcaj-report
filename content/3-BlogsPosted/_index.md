@@ -6,7 +6,7 @@ chapter: false
 pre: " <b> 3. </b> "
 ---
 
-The three shared blog posts of the shop-ai team, posted on the **AWS Study Group** Facebook group (by the program rules each team has 3 shared posts). The posts are written in Vietnamese.
+The three shared blog posts of the Black Magic team, posted on the **AWS Study Group** Facebook group (by the program rules each team has 3 shared posts). The posts are written in Vietnamese.
 
 ### Blog 1: GitHub Actions to AWS with OIDC
 

@@ -37,7 +37,7 @@ pre: " <b> 1.10. </b> "
   * The account lacked the HMAC key `/shop/sbx/events/hmac-key`, so `PURCHASE` messages went to the DLQ. Created the key, redrove the DLQ, added the key step to `infra/README.md` (#463).
 * **Reviewed Nhân's L9 PR (#464):** the Post confirmation trigger calls `AdminUserGlobalSignOut` only after a password reset, with exactly one IAM permission; approved. Noted that the trigger runs after the password has changed, and asked Nhân to test the failure case on dev.
 * **Workshop:**
-  * Decided to write it as a lab where readers deploy shop-ai themselves with CDK, one shared version for the team; drafted a 7-chapter outline, drafts due around 24/11.
+  * Decided to write it as a lab where readers deploy Black Magic themselves with CDK, one shared version for the team; drafted a 7-chapter outline, drafts due around 24/11.
   * Cost: entered 14 services into AWS Pricing Calculator using the real configuration in the code, total **$24.86/month**; CloudFront fits in the Free Tier, so the real cost is about $17.5/month, mostly WAF. Recorded 3 defaults that distort the result (DynamoDB provisioned, Cognito Advanced security, SNS/EventBridge units).
   * Wrote chapters 5.6 Testing and Operations, 5.2 Prerequisites, 5.3 Deploying the Infrastructure (bilingual, live on the site); checked on the real sandbox: all security headers present, `/api/v1/products` returns 200, `/api/v1/me` without sign-in returns 401.
   * Cleaned up the sandbox for real and wrote chapter 5.7 Clean Up: `cdk destroy` took about 5 minutes; deleted the 5 leftover log groups and the HMAC key; checked that no table, bucket, user pool or stack remained. Took screenshots with the account ID cropped out.
@@ -158,7 +158,7 @@ pre: " <b> 1.10. </b> "
 ### Week 10 Achievements:
 
 * The prod WAF now blocks with the core rule set, ready for `v1.0.0`.
-* 4 Workshop chapters are live on the site (5.2, 5.3, 5.6, 5.7), with a $24.86/month cost estimate; Nhân's chapter 5.5 has a draft in the shop-ai repo.
+* 4 Workshop chapters are live on the site (5.2, 5.3, 5.6, 5.7), with a $24.86/month cost estimate; Nhân's chapter 5.5 has a draft in the Black Magic repo.
 * The lab docs were fixed from a real trial run: the HMAC key step and the leftover log group step.
 * The change-username API runs on dev, E2E passes.
 * L9 was tested with real failures: found and fixed an information leak in the error message, added an alarm for the trigger.

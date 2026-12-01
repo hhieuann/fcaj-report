@@ -8,7 +8,7 @@ pre: " <b> 1.3. </b> "
 
 ### Week 3 Objectives:
 
-* Kick off the team project shop-ai (a serverless electronics shop with "frequently bought together" recommendations): finalize the plan, roles and way of working.
+* Kick off the team project Black Magic (a serverless electronics shop with "frequently bought together" recommendations): finalize the plan, roles and way of working.
 * Build the foundation: a GitHub repo with CI; an AWS account ready to deploy with code (CDK) and to deploy automatically without access keys (OIDC).
 * Ship the first sample module running on AWS for the team to follow.
 

@@ -6,7 +6,7 @@ chapter: false
 pre: " <b> 5.1. </b> "
 ---
 
-This chapter introduces the problem, the architecture and the AWS services of shop-ai before you start building. When you finish it you know what you are about to deploy, what each service does and why the team chose it.
+This chapter introduces the problem, the architecture and the AWS services of Black Magic before you start building. When you finish it you know what you are about to deploy, what each service does and why the team chose it.
 
 #### Goals
 
@@ -20,7 +20,7 @@ This chapter introduces the problem, the architecture and the AWS services of sh
 
 A small shop selling laptops and PC parts has nobody to advise "if you buy this, you also need that": a laptop buyer usually needs a mouse and a bag; a new graphics card often needs a bigger power supply. Customers do not know, so the shop loses cross-sell orders. The shop also has nobody to look after servers, and its traffic is low and uneven: a server running 24/7 sits idle most of the time but is still billed.
 
-**Black Magic** (the shop-ai project) is a web store that solves this:
+**Black Magic** is a web store that solves this:
 
 - **The full shopping flow:** browse and search products, a cart (also before signing in), cash-on-delivery ordering, viewing and cancelling orders, confirmation emails, an account page and an order administration page.
 - **Recommendations from the shop's own data:** "Frequently bought together" on product pages, "For you" from each customer's history, "Best sellers" when there is not enough data. The model is built by the team and recomputed every night.
@@ -31,7 +31,7 @@ A small shop selling laptops and PC parts has nobody to advise "if you buy this,
 | Chapter | You will |
 |---|---|
 | [5.2 Prerequisites](../5.2-prerequisite/) | Prepare the account, tools, CDK bootstrap, budget alerts and the HMAC key; know what the lab costs |
-| [5.3 Deploying the Infrastructure](../5.3-infrastructure/) | Deploy all of shop-ai to your own sandbox with one CDK command, open the site and sign in |
+| [5.3 Deploying the Infrastructure](../5.3-infrastructure/) | Deploy all of Black Magic to your own sandbox with one CDK command, open the site and sign in |
 | [5.4 Sales Flow](../5.4-salesflow/) | Orders that are never lost or duplicated: a DynamoDB transaction, `Idempotency-Key`, SQS, DLQ, SES email |
 | [5.5 Recommendations and Data Security](../5.5-recommendations/) | Generate data and evaluate the model locally, run the recommendation pipeline on AWS, anonymize user data, run the recommendation poisoning experiment |
 | [5.6 Testing and Operations](../5.6-testing/) | Trace an order with CloudWatch Logs Insights and X-Ray, read alarms and runbooks, handle a real DLQ incident; see the team's performance numbers |
@@ -41,7 +41,7 @@ The lab runs in **your own sandbox** (`shop-sbx-<name>`) and does not touch the 
 
 ### 5.1.3. Architecture
 
-![shop-ai AWS architecture with steps numbered 1–13](shop-ai-architecture.png)
+![Black Magic AWS architecture with steps numbered 1–13](shop-ai-architecture.png)
 
 The team drew the diagram by hand in draw.io (drawn by Nhân, version of 28/11) and checked every component, arrow and table read/write permission against the CDK code. It is the same `.xml` file the team submitted. Everything runs in Singapore (`ap-southeast-1`), except the CloudFront AWS WAF in `us-east-1`. The dev, staging and prod environments share one account, and each lab user has their own sandbox.
 

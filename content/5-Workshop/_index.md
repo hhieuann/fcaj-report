@@ -10,7 +10,7 @@ pre: " <b> 5. </b> "
 
 #### Overview
 
-This workshop rebuilds **shop-ai (Black Magic)**, the team's store for laptops and PC parts, running fully serverless on AWS. You deploy the whole system into your own account with AWS CDK, then walk through each important part:
+This workshop rebuilds **Black Magic**, the team's store for laptops and PC parts, running fully serverless on AWS. You deploy the whole system into your own account with AWS CDK, then walk through each important part:
 
 - **Infrastructure:** CloudFront as the single entry point for web and API, S3 for the static web, Cognito for sign-in, API Gateway checking JWTs, Lambda and DynamoDB per module.
 - **Orders that are never lost or duplicated:** one DynamoDB transaction, `Idempotency-Key`, an SQS queue with a DLQ, email through SES.

@@ -6,7 +6,7 @@ chapter: false
 pre: " <b> 5.5. </b> "
 ---
 
-This chapter walks you through rebuilding the recommendation part of shop-ai: generating data and evaluating the models locally, running the nightly recommendation pipeline on AWS, checking that user data is anonymized, and running a recommendation poisoning experiment. Finish 5.1 Introduction, 5.2 Prerequisite and 5.3 Infrastructure first: the sandbox stack `shop-sbx-<name>` must be deployed to your account. In this chapter `<name>` is the name you used in `-c owner=<name>` when deploying.
+This chapter walks you through rebuilding the recommendation part of Black Magic: generating data and evaluating the models locally, running the nightly recommendation pipeline on AWS, checking that user data is anonymized, and running a recommendation poisoning experiment. Finish 5.1 Introduction, 5.2 Prerequisite and 5.3 Infrastructure first: the sandbox stack `shop-sbx-<name>` must be deployed to your account. In this chapter `<name>` is the name you used in `-c owner=<name>` when deploying.
 
 #### Objectives
 
@@ -34,7 +34,7 @@ Each night the pipeline writes a new **version** to the `recs` table, and only t
 
 ### 5.5.2. Preparation
 
-- Completed 5.2 Prerequisite: AWS CLI, Node, pnpm, the shop-ai repo cloned, **the HMAC key `/shop/sbx/events/hmac-key` created** (the key step is in 5.2; without it purchase events fail with `ParameterNotFound` and go to the DLQ).
+- Completed 5.2 Prerequisite: AWS CLI, Node, pnpm, the Black Magic repo cloned, **the HMAC key `/shop/sbx/events/hmac-key` created** (the key step is in 5.2; without it purchase events fail with `ParameterNotFound` and go to the DLQ).
 - Completed 5.3: the `shop-sbx-<name>` stack is deployed.
 - Python 3.13 or later and [uv](https://docs.astral.sh/uv/) (uv installs the right version from `data/.python-version`; Python 3.14 is only the Lambda runtime).
 - An account registered on your web app (URL in the `WebUrl` output of the web stack).

@@ -6,7 +6,7 @@ chapter: false
 pre: " <b> 5.6. </b> "
 ---
 
-Ở các chương trước bạn đã deploy shop-ai và đặt thử một đơn. Chương này chỉ cách **nhìn vào bên trong hệ thống** khi nó chạy: lần theo một đơn qua log, xem đường đi của request bằng X-Ray, biết alarm nào sẽ báo khi có sự cố, và xử lý một tin nằm trong hàng đợi lỗi (DLQ). Cuối chương là số đo hiệu năng, khả năng khôi phục và kết quả quét bảo mật của nhóm.
+Ở các chương trước bạn đã deploy Black Magic và đặt thử một đơn. Chương này chỉ cách **nhìn vào bên trong hệ thống** khi nó chạy: lần theo một đơn qua log, xem đường đi của request bằng X-Ray, biết alarm nào sẽ báo khi có sự cố, và xử lý một tin nằm trong hàng đợi lỗi (DLQ). Cuối chương là số đo hiệu năng, khả năng khôi phục và kết quả quét bảo mật của nhóm.
 
 Tất cả thao tác dưới đây làm trên sandbox của bạn (`shop-sbx-<tên>`), vùng **ap-southeast-1**.
 
@@ -66,7 +66,7 @@ Câu truy vấn chỉ chọn các trường cần đọc. Nếu để mặc đ�
 
 ### 5.6.3. Xem đường đi của request bằng AWS X-Ray
 
-Mọi Lambda của shop-ai bật X-Ray tracing và bọc các client AWS SDK, nên mỗi lần gọi DynamoDB, SQS, SNS, SSM đều thành một đoạn trong trace. X-Ray nối các trace qua SQS thành một **chuỗi trace liên kết** (linked traces).
+Mọi Lambda của Black Magic bật X-Ray tracing và bọc các client AWS SDK, nên mỗi lần gọi DynamoDB, SQS, SNS, SSM đều thành một đoạn trong trace. X-Ray nối các trace qua SQS thành một **chuỗi trace liên kết** (linked traces).
 
 1. Lấy `xray_trace_id` trong log của worker (cùng dòng với `correlation_id` ở bước trước).
 2. CloudWatch → **X-Ray traces** → **Traces**, dán trace ID vào ô tìm kiếm, mở trace.

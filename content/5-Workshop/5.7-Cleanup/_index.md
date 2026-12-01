@@ -40,7 +40,7 @@ So for a sandbox, `cdk destroy` also deletes the orders and user accounts you cr
 
 ### 5.7.2. Delete leftover log groups
 
-Every shop-ai Lambda has its log group declared in CDK, so it is deleted with the stack. The **helper Lambdas that CDK generates** (emptying the bucket before deletion, copying the web app to S3) are different: their log groups are created by Lambda on first run, outside CloudFormation, so they are **not deleted**. They look like:
+Every Black Magic Lambda has its log group declared in CDK, so it is deleted with the stack. The **helper Lambdas that CDK generates** (emptying the bucket before deletion, copying the web app to S3) are different: their log groups are created by Lambda on first run, outside CloudFormation, so they are **not deleted**. They look like:
 
 ```text
 /aws/lambda/shop-sbx-an-api-CustomS3AutoDeleteObjectsCustomRes-...
@@ -88,7 +88,7 @@ If you deploy the sandbox again later, create a new key first (chapter 5.2.6).
 | DynamoDB tables | `aws dynamodb list-tables --region ap-southeast-1 --query "TableNames[?starts_with(@,'shop-sbx-an')]" --output text` | empty |
 | S3 buckets | `aws s3api list-buckets --query "Buckets[?starts_with(Name,'shop-sbx-an')].Name" --output text` | empty |
 | Cognito user pools | `aws cognito-idp list-user-pools --region ap-southeast-1 --max-results 60 --query "UserPools[?starts_with(Name,'shop-sbx-an')].Name" --output text` | empty |
-| shop-ai Lambda log groups | `aws logs describe-log-groups --region ap-southeast-1 --log-group-name-prefix shop-sbx-an- --query "logGroups[].logGroupName" --output text` | empty |
+| Black Magic Lambda log groups | `aws logs describe-log-groups --region ap-southeast-1 --log-group-name-prefix shop-sbx-an- --query "logGroups[].logGroupName" --output text` | empty |
 | Helper Lambda log groups | the list command in 5.7.2 | empty |
 
 On the team's sandbox, after 5.7.1 to 5.7.3, all six commands returned empty output. Also check in the console:
@@ -136,4 +136,4 @@ In both options the order matters: the WAF stack cannot be deleted while its web
 
 ---
 
-You have finished the lab: you prepared the account, deployed shop-ai, used it, observed the running system and cleaned everything up.
+You have finished the lab: you prepared the account, deployed Black Magic, used it, observed the running system and cleaned everything up.

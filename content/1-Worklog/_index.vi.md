@@ -6,15 +6,15 @@ chapter: false
 pre: " <b> 1. </b> "
 ---
 
-Worklog ghi lại công việc trong 12 tuần thực tập (14/09/2026 – 14/12/2026): học các dịch vụ AWS cơ bản qua lab, sau đó cùng nhóm xây dựng shop-ai, web bán linh kiện chạy serverless trên AWS có gợi ý mua kèm.
+Worklog ghi lại công việc trong 12 tuần thực tập (14/09/2026 – 14/12/2026): học các dịch vụ AWS cơ bản qua lab, sau đó cùng nhóm xây dựng Black Magic, web bán linh kiện chạy serverless trên AWS có gợi ý mua kèm.
 
 **Tuần 1:** [Thiết lập tài khoản AWS an toàn, lab IAM, lý thuyết VPC](1.1-week1/)
 
 **Tuần 2:** [Thực hành VPC, chọn lộ trình lab fullstack](1.2-week2/)
 
-**Tuần 3:** [Khởi động dự án nhóm shop-ai: repo, CI, AWS, module mẫu](1.3-week3/)
+**Tuần 3:** [Khởi động dự án nhóm Black Magic: repo, CI, AWS, module mẫu](1.3-week3/)
 
-**Tuần 4:** [Stack web S3 + CloudFront, health và cache cho shop-ai](1.4-week4/)
+**Tuần 4:** [Stack web S3 + CloudFront, health và cache cho Black Magic](1.4-week4/)
 
 **Tuần 5:** [Tách release, nghiệm thu bản đầu `v0.1.0`; điều phối nhóm](1.5-week5/)
 

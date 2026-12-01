@@ -8,7 +8,7 @@ pre: " <b> 2. </b> "
 
 # Black Magic: a PC parts store with product recommendations, serverless on AWS
 
-Team shop-ai: Nguyễn Hiếu An (team lead), Nguyễn Minh Hoàng, Nguyễn Trọng Nhân. FCAJ program, OJT from 14/09/2026.
+Team Black Magic: Nguyễn Hiếu An (team lead), Nguyễn Minh Hoàng, Nguyễn Trọng Nhân. FCAJ program, OJT from 14/09/2026.
 
 Source code: [github.com/hhieuann/shop-ai](https://github.com/hhieuann/shop-ai)
 
@@ -48,7 +48,7 @@ Results are only switched on after passing a quality gate; behaviour data hashes
 
 Everything runs in Singapore (`ap-southeast-1`), except the CloudFront AWS WAF in `us-east-1`.
 
-![shop-ai AWS architecture: CloudFront, WAF, Cognito, API Gateway, per-module Lambda, DynamoDB, SQS, SNS, SES, EventBridge Scheduler](shop-ai-architecture.png)
+![Black Magic AWS architecture: CloudFront, WAF, Cognito, API Gateway, per-module Lambda, DynamoDB, SQS, SNS, SES, EventBridge Scheduler](shop-ai-architecture.png)
 
 The team drew the diagram by hand in draw.io (drawn by Nhân, version of 28/11) and checked every component, arrow and table read/write permission against the CDK code. It is the same `.xml` file the team submitted.
 

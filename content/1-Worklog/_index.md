@@ -6,15 +6,15 @@ chapter: false
 pre: " <b> 1. </b> "
 ---
 
-This worklog records the work done over the 12-week internship (14/09/2026 – 14/12/2026): learning core AWS services through labs, then building shop-ai with the team, a serverless electronics shop on AWS with "frequently bought together" recommendations.
+This worklog records the work done over the 12-week internship (14/09/2026 – 14/12/2026): learning core AWS services through labs, then building Black Magic with the team, a serverless electronics shop on AWS with "frequently bought together" recommendations.
 
 **Week 1:** [Secure AWS account setup, IAM lab, VPC theory](1.1-week1/)
 
 **Week 2:** [VPC hands-on, fullstack lab path](1.2-week2/)
 
-**Week 3:** [Kick off team project shop-ai: repo, CI, AWS, sample module](1.3-week3/)
+**Week 3:** [Kick off team project Black Magic: repo, CI, AWS, sample module](1.3-week3/)
 
-**Week 4:** [Web stack S3 + CloudFront, health and caching for shop-ai](1.4-week4/)
+**Week 4:** [Web stack S3 + CloudFront, health and caching for Black Magic](1.4-week4/)
 
 **Week 5:** [Release branch and acceptance for the first `v0.1.0`; team coordination](1.5-week5/)
 

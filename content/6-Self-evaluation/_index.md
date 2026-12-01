@@ -8,7 +8,7 @@ pre: " <b> 6. </b> "
 
 During my internship at **Amazon Web Services Vietnam Company Limited** from **14/09/2026** to **14/12/2026**, in the First Cloud AI Journey (FCAJ) program, I got hands-on exposure to AWS Cloud & AI technology and learned how businesses use AWS. I also met mentors, friends and colleagues who went before me, which showed me what my future work may look like, and I learned from their experience to broaden my knowledge and improve myself.
 
-I was the team lead of the Black Magic (shop-ai) project. My teammates trusted me with the lead role, and I also wanted it, so that I could lead a team to finish a product built on what we learned about AWS Cloud & AI. The product was completed in the end through the work of the whole team during this OJT term of FPT University HCMC.
+I was the team lead of the Black Magic project. My teammates trusted me with the lead role, and I also wanted it, so that I could lead a team to finish a product built on what we learned about AWS Cloud & AI. The product was completed in the end through the work of the whole team during this OJT term of FPT University HCMC.
 
 As for my work attitude, throughout the 13 weeks of the AWS FCAJ internship I tried my best to be persistent and disciplined and always followed the rules set by AWS FCAJ. On one day, however, I lost focus and was reminded about it. Since then I have kept reminding myself to improve, to stay more focused and to be more disciplined so that it does not happen again.
 

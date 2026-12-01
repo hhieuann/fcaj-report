@@ -6,7 +6,7 @@ chapter: false
 pre: " <b> 3. </b> "
 ---
 
-Ba bài blog dùng chung của nhóm shop-ai, đăng trên group Facebook **AWS Study Group** (theo quy định, mỗi nhóm có 3 bài blog dùng chung).
+Ba bài blog dùng chung của nhóm Black Magic, đăng trên group Facebook **AWS Study Group** (theo quy định, mỗi nhóm có 3 bài blog dùng chung).
 
 ### Blog 1: GitHub Actions vào AWS bằng OIDC
 

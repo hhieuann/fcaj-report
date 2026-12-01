@@ -6,7 +6,7 @@ chapter: false
 pre: " <b> 5.2. </b> "
 ---
 
-This chapter prepares everything you need before deploying shop-ai: an AWS account, the tools on your machine, the source code, CDK bootstrap, budget alerts and the HMAC key. It ends with the **expected cost**, estimated with AWS Pricing Calculator and compared with the team's real bill.
+This chapter prepares everything you need before deploying Black Magic: an AWS account, the tools on your machine, the source code, CDK bootstrap, budget alerts and the HMAC key. It ends with the **expected cost**, estimated with AWS Pricing Calculator and compared with the team's real bill.
 
 #### Goals
 
@@ -95,7 +95,7 @@ AWS emails you when actual cost passes 85% and 100% of the amount, and when fore
 
 ### 5.2.6. Create the HMAC key for behaviour data
 
-shop-ai does not store real `userId` values in the events table used for recommendations. A Lambda hashes `userId` with HMAC-SHA256 and a secret key stored in SSM Parameter Store at `/shop/<environment>/events/hmac-key`. The key is **not in CDK** (no secrets in source code), so you create it once by hand before deploying. The sandbox uses the `sbx` environment.
+Black Magic does not store real `userId` values in the events table used for recommendations. A Lambda hashes `userId` with HMAC-SHA256 and a secret key stored in SSM Parameter Store at `/shop/<environment>/events/hmac-key`. The key is **not in CDK** (no secrets in source code), so you create it once by hand before deploying. The sandbox uses the `sbx` environment.
 
 Check whether the key exists:
 
@@ -129,7 +129,7 @@ The team built an estimate in **AWS Pricing Calculator** for "a small shop runni
 
 **Estimate link:** https://calculator.aws/#/estimate?id=0798eb584d82c280a557b96fbf3c8fbe695a6ca0
 
-![The shop-ai estimate in AWS Pricing Calculator: $24.86/month, 14 services](5.2-1-pricing-calculator.png)
+![The Black Magic estimate in AWS Pricing Calculator: $24.86/month, 14 services](5.2-1-pricing-calculator.png)
 
 Traffic assumptions:
 
@@ -166,7 +166,7 @@ The Calculator **does not subtract** the CloudFront Free Tier (1 TB and 10 milli
 If you build the estimate yourself, watch out for three defaults that distort the result:
 
 - **DynamoDB** defaults to *provisioned capacity* (about $30/month plus $205 upfront). Turn it off and turn on *on-demand capacity*.
-- **Cognito** defaults to *Advanced security features* on (about $100/month at 2,000 MAU). shop-ai does not use them; choose *Disabled*.
+- **Cognito** defaults to *Advanced security features* on (about $100/month at 2,000 MAU). Black Magic does not use them; choose *Disabled*.
 - **SNS and EventBridge Scheduler** default to "million per month", and the fields do not accept decimals. Change the unit to "per month", then enter 300 and 30.
 
 #### Compared with the real bill
@@ -187,4 +187,4 @@ The real numbers match the estimate: at demo traffic, **WAF is almost the whole 
 
 ---
 
-Preparation is done. Chapter 5.3 deploys the shop-ai infrastructure to your sandbox with CDK.
+Preparation is done. Chapter 5.3 deploys the Black Magic infrastructure to your sandbox with CDK.

@@ -6,7 +6,7 @@ chapter: false
 pre: " <b> 5.3. </b> "
 ---
 
-Chương này deploy toàn bộ shop-ai lên sandbox của bạn bằng AWS CDK: một lệnh tạo bảng DynamoDB, Lambda, HTTP API, Cognito, hàng đợi, bucket S3 và CloudFront. Sau đó bạn mở web, đăng ký tài khoản và kiểm tra các header bảo mật do CloudFront thêm vào. Hai mục cuối là phần đọc thêm về những thứ chỉ có ở môi trường của nhóm: AWS WAF ở prod và CI/CD bằng GitHub Actions không dùng access key.
+Chương này deploy toàn bộ Black Magic lên sandbox của bạn bằng AWS CDK: một lệnh tạo bảng DynamoDB, Lambda, HTTP API, Cognito, hàng đợi, bucket S3 và CloudFront. Sau đó bạn mở web, đăng ký tài khoản và kiểm tra các header bảo mật do CloudFront thêm vào. Hai mục cuối là phần đọc thêm về những thứ chỉ có ở môi trường của nhóm: AWS WAF ở prod và CI/CD bằng GitHub Actions không dùng access key.
 
 #### Mục tiêu
 

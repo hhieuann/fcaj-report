@@ -6,7 +6,7 @@ chapter: false
 pre: " <b> 5.6. </b> "
 ---
 
-In the previous chapters you deployed shop-ai and placed a test order. This chapter shows how to **look inside the running system**: follow one order through the logs, see the request path in X-Ray, know which alarm fires for which problem, and recover a message stuck in a dead-letter queue (DLQ). It ends with the team's performance, recovery and security-scan numbers.
+In the previous chapters you deployed Black Magic and placed a test order. This chapter shows how to **look inside the running system**: follow one order through the logs, see the request path in X-Ray, know which alarm fires for which problem, and recover a message stuck in a dead-letter queue (DLQ). It ends with the team's performance, recovery and security-scan numbers.
 
 Everything below runs on your sandbox (`shop-sbx-<name>`) in **ap-southeast-1**.
 
@@ -66,7 +66,7 @@ The query selects only the fields worth reading. With the default `@log, @messag
 
 ### 5.6.3. See the request path with AWS X-Ray
 
-Every shop-ai Lambda has X-Ray tracing on and wraps its AWS SDK clients, so each call to DynamoDB, SQS, SNS or SSM becomes a segment in the trace. X-Ray links traces across SQS into a set of **linked traces**.
+Every Black Magic Lambda has X-Ray tracing on and wraps its AWS SDK clients, so each call to DynamoDB, SQS, SNS or SSM becomes a segment in the trace. X-Ray links traces across SQS into a set of **linked traces**.
 
 1. Take the `xray_trace_id` from the worker log (the same line as `correlation_id` in the previous step).
 2. CloudWatch → **X-Ray traces** → **Traces**, paste the trace ID into the search box and open the trace.

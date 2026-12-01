@@ -19,6 +19,8 @@ chapter: false
 
 &emsp; **Major:** Software Engineering
 
+&emsp; **Class:** FCAJ - FPT - Season 4
+
 &emsp; **Internship Company:** Amazon Web Services Vietnam Co., Ltd.
 
 &emsp; **Internship Position:** First Cloud AI Journey (FCAJ) Intern

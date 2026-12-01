@@ -34,7 +34,7 @@ During the internship I attended 3 events, all held at the AWS Vietnam office in
 
 **Reflections and lessons:**
 - This was one of the first times I clearly understood what FCAJ is and why it was created: not only learning AWS services but building a real product as a team, with a company-like process.
-- The talkshow showed me that building a bot or an AI Agent does not start with calling a model but with the architecture: where the data comes from, how input is controlled, how it behaves on failure. I carried this into how our team designed shop-ai's recommendations: behaviour data is hashed before storage, and results are only switched on after passing a quality gate.
+- The talkshow showed me that building a bot or an AI Agent does not start with calling a model but with the architecture: where the data comes from, how input is controlled, how it behaves on failure. I carried this into how our team designed Black Magic's recommendations: behaviour data is hashed before storage, and results are only switched on after passing a quality gate.
 - Talking directly with HR helped me understand what companies expect from a new cloud engineer.
 
 ---
@@ -55,7 +55,7 @@ During the internship I attended 3 events, all held at the AWS Vietnam office in
 - A meeting place for the Builder community to share experience learning and building on AWS.
 
 **Reflections and lessons:**
-- The practical breakdowns showed me how working engineers choose services: they always start from the problem, the cost and the operations, not from the technology. Our team applied this when choosing a serverless architecture for shop-ai and estimating costs with the AWS Pricing Calculator from the start.
+- The practical breakdowns showed me how working engineers choose services: they always start from the problem, the cost and the operations, not from the technology. Our team applied this when choosing a serverless architecture for Black Magic and estimating costs with the AWS Pricing Calculator from the start.
 - Meeting other Builders gave me motivation, and I learned how other teams split work, write documentation and review code.
 - I realized the community is part of learning: ask in the right place, and share back what you have built (for example through blog posts in the AWS Study Group).
 
@@ -83,7 +83,7 @@ During the internship I attended 3 events, all held at the AWS Vietnam office in
 
 **Reflections and lessons:**
 - Hearing Amazon's CTO in person was the most memorable experience of the internship. His points are very close to what our team does:
-  - **Design for failure:** shop-ai orders go through an SQS queue with a DLQ, so a failing worker does not lose orders.
+  - **Design for failure:** Black Magic orders go through an SQS queue with a DLQ, so a failing worker does not lose orders.
   - **Rehearse for real:** the team rehearsed restoring a DynamoDB table with PITR on staging, and deliberately broke the session-revoke trigger to see how the system reacts.
   - **Measure the tail:** the team measures p95 in k6 load tests instead of just the average; after this talk I understood why large systems go even higher.
   - **Own AI-written code:** the team uses AI assistance, but every change goes through review, tests and a check against the real code before merging.

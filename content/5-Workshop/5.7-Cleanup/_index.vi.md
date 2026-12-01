@@ -40,7 +40,7 @@ Vì vậy với sandbox, `cdk destroy` xoá luôn dữ liệu đơn hàng và t�
 
 ### 5.7.2. Xoá log group còn sót
 
-Mỗi Lambda của shop-ai có log group khai báo trong CDK, nên bị xoá cùng stack. Riêng các **Lambda phụ do CDK tự sinh** (làm rỗng bucket trước khi xoá, chép web lên S3) thì log group do chính Lambda tạo khi chạy lần đầu, nằm ngoài CloudFormation, nên **không bị xoá**. Chúng có dạng:
+Mỗi Lambda của Black Magic có log group khai báo trong CDK, nên bị xoá cùng stack. Riêng các **Lambda phụ do CDK tự sinh** (làm rỗng bucket trước khi xoá, chép web lên S3) thì log group do chính Lambda tạo khi chạy lần đầu, nằm ngoài CloudFormation, nên **không bị xoá**. Chúng có dạng:
 
 ```text
 /aws/lambda/shop-sbx-an-api-CustomS3AutoDeleteObjectsCustomRes-...
@@ -88,7 +88,7 @@ Nếu sau này deploy lại sandbox, nhớ tạo khoá mới trước (chương 
 | Bảng DynamoDB | `aws dynamodb list-tables --region ap-southeast-1 --query "TableNames[?starts_with(@,'shop-sbx-an')]" --output text` | trống |
 | Bucket S3 | `aws s3api list-buckets --query "Buckets[?starts_with(Name,'shop-sbx-an')].Name" --output text` | trống |
 | Cognito user pool | `aws cognito-idp list-user-pools --region ap-southeast-1 --max-results 60 --query "UserPools[?starts_with(Name,'shop-sbx-an')].Name" --output text` | trống |
-| Log group của Lambda shop-ai | `aws logs describe-log-groups --region ap-southeast-1 --log-group-name-prefix shop-sbx-an- --query "logGroups[].logGroupName" --output text` | trống |
+| Log group của Lambda Black Magic | `aws logs describe-log-groups --region ap-southeast-1 --log-group-name-prefix shop-sbx-an- --query "logGroups[].logGroupName" --output text` | trống |
 | Log group của Lambda phụ | lệnh liệt kê ở 5.7.2 | trống |
 
 Trên sandbox của nhóm, sau khi làm 5.7.1 đến 5.7.3, cả 6 lệnh đều trả về trống. Kiểm tra thêm trên console:
@@ -136,4 +136,4 @@ Prod được cấu hình chống xoá nhầm (termination protection, bảng v�
 
 ---
 
-Bạn đã đi hết lab: chuẩn bị tài khoản, deploy shop-ai, dùng thử, quan sát hệ thống khi chạy và dọn sạch tài nguyên.
+Bạn đã đi hết lab: chuẩn bị tài khoản, deploy Black Magic, dùng thử, quan sát hệ thống khi chạy và dọn sạch tài nguyên.

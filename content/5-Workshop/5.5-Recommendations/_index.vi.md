@@ -6,7 +6,7 @@ chapter: false
 pre: " <b> 5.5. </b> "
 ---
 
-Chương này hướng dẫn làm lại phần gợi ý của shop-ai: sinh dữ liệu và đánh giá mô hình trên máy, chạy pipeline gợi ý mỗi đêm trên AWS, kiểm tra dữ liệu người dùng đã được ẩn danh, và chạy thí nghiệm đầu độc gợi ý. Cần làm xong 5.1 Introduction, 5.2 Prerequisite và 5.3 Hạ tầng trước: stack sandbox `shop-sbx-<tên>` đã deploy vào tài khoản của bạn. Trong chương này `<tên>` là tên bạn dùng ở `-c owner=<tên>` khi deploy.
+Chương này hướng dẫn làm lại phần gợi ý của Black Magic: sinh dữ liệu và đánh giá mô hình trên máy, chạy pipeline gợi ý mỗi đêm trên AWS, kiểm tra dữ liệu người dùng đã được ẩn danh, và chạy thí nghiệm đầu độc gợi ý. Cần làm xong 5.1 Introduction, 5.2 Prerequisite và 5.3 Hạ tầng trước: stack sandbox `shop-sbx-<tên>` đã deploy vào tài khoản của bạn. Trong chương này `<tên>` là tên bạn dùng ở `-c owner=<tên>` khi deploy.
 
 #### Mục tiêu
 

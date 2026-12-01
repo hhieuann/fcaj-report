@@ -6,7 +6,7 @@ chapter: false
 pre: " <b> 5.1. </b> "
 ---
 
-Chương này giới thiệu bài toán, kiến trúc và các dịch vụ AWS của shop-ai trước khi bắt tay vào làm. Đọc xong bạn biết mình sắp dựng gì, mỗi dịch vụ làm việc gì và vì sao nhóm chọn nó.
+Chương này giới thiệu bài toán, kiến trúc và các dịch vụ AWS của Black Magic trước khi bắt tay vào làm. Đọc xong bạn biết mình sắp dựng gì, mỗi dịch vụ làm việc gì và vì sao nhóm chọn nó.
 
 #### Mục tiêu
 
@@ -20,7 +20,7 @@ Chương này giới thiệu bài toán, kiến trúc và các dịch vụ AWS c
 
 Shop nhỏ bán laptop và linh kiện máy tính không có người tư vấn "mua món này thì cần thêm gì": mua laptop thường cần thêm chuột, túi; mua card đồ hoạ thường phải nâng nguồn. Khách không biết, nên shop mất đơn bán kèm. Shop cũng không có người trông máy chủ, và lưu lượng thấp, không đều: thuê máy chủ chạy 24/7 thì phần lớn thời gian máy ngồi không mà vẫn tốn tiền.
 
-**Black Magic** (dự án shop-ai) là web bán hàng giải bài toán đó:
+**Black Magic** là web bán hàng giải bài toán đó:
 
 - **Đủ luồng mua bán:** xem và tìm sản phẩm, giỏ hàng (kể cả khi chưa đăng nhập), đặt hàng thanh toán khi nhận, xem và huỷ đơn, email xác nhận, trang tài khoản, trang quản trị đơn.
 - **Gợi ý từ dữ liệu của chính shop:** "Thường mua kèm" ở trang sản phẩm, "Dành cho bạn" theo lịch sử từng khách, "Bán chạy" khi chưa đủ dữ liệu. Mô hình do nhóm tự xây, tính lại mỗi đêm.
@@ -31,7 +31,7 @@ Shop nhỏ bán laptop và linh kiện máy tính không có người tư vấn 
 | Chương | Bạn sẽ làm |
 |---|---|
 | [5.2 Chuẩn bị](../5.2-prerequisite/) | Chuẩn bị tài khoản, công cụ, CDK bootstrap, budget cảnh báo, khoá HMAC; biết lab tốn bao nhiêu |
-| [5.3 Triển khai hạ tầng](../5.3-infrastructure/) | Deploy toàn bộ shop-ai lên sandbox của bạn bằng một lệnh CDK, mở web và đăng nhập |
+| [5.3 Triển khai hạ tầng](../5.3-infrastructure/) | Deploy toàn bộ Black Magic lên sandbox của bạn bằng một lệnh CDK, mở web và đăng nhập |
 | [5.4 Luồng bán hàng](../5.4-salesflow/) | Đặt hàng không mất, không trùng: giao dịch DynamoDB, `Idempotency-Key`, SQS, DLQ, email SES |
 | [5.5 Gợi ý và bảo mật dữ liệu](../5.5-recommendations/) | Sinh dữ liệu và đánh giá mô hình trên máy, chạy pipeline gợi ý trên AWS, ẩn danh dữ liệu người dùng, thí nghiệm đầu độc gợi ý |
 | [5.6 Kiểm thử và vận hành](../5.6-testing/) | Lần theo một đơn bằng CloudWatch Logs Insights và X-Ray, đọc alarm và runbook, xử lý một sự cố DLQ thật; xem số đo hiệu năng của nhóm |
@@ -41,7 +41,7 @@ Lab chạy trên **sandbox riêng của bạn** (`shop-sbx-<tên>`), không đ�
 
 ### 5.1.3. Kiến trúc
 
-![Sơ đồ kiến trúc AWS của shop-ai, các bước đánh số 1–13](shop-ai-architecture.png)
+![Sơ đồ kiến trúc AWS của Black Magic, các bước đánh số 1–13](shop-ai-architecture.png)
 
 Sơ đồ do nhóm tự vẽ trên draw.io (Nhân vẽ, bản 28/11), đối chiếu từng thành phần, mũi tên và quyền đọc/ghi bảng với code CDK. Đây cũng là file `.xml` nhóm đã nộp. Toàn bộ ở vùng Singapore (`ap-southeast-1`), riêng AWS WAF của CloudFront ở `us-east-1`. Ba môi trường dev, staging, prod dùng chung một tài khoản, mỗi người làm lab có sandbox riêng.
 

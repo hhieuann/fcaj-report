@@ -34,7 +34,7 @@ Trong thời gian thực tập, mình tham gia 3 sự kiện, đều tổ chức
 
 **Cảm nghĩ và bài học:**
 - Đây là một trong những lần đầu mình hiểu rõ FCAJ là gì và vì sao chương trình được mở ra: không chỉ học dịch vụ AWS mà còn làm một sản phẩm thật theo nhóm, có quy trình như ở công ty.
-- Phần talkshow cho mình thấy làm bot hay AI Agent không bắt đầu từ việc gọi một mô hình, mà từ kiến trúc: dữ liệu lấy ở đâu, kiểm soát đầu vào ra sao, chạy thế nào khi lỗi. Ý này mình mang vào cách nhóm thiết kế phần gợi ý của shop-ai: dữ liệu hành vi được băm trước khi lưu, kết quả chỉ được bật khi qua ngưỡng chất lượng.
+- Phần talkshow cho mình thấy làm bot hay AI Agent không bắt đầu từ việc gọi một mô hình, mà từ kiến trúc: dữ liệu lấy ở đâu, kiểm soát đầu vào ra sao, chạy thế nào khi lỗi. Ý này mình mang vào cách nhóm thiết kế phần gợi ý của Black Magic: dữ liệu hành vi được băm trước khi lưu, kết quả chỉ được bật khi qua ngưỡng chất lượng.
 - Được nói chuyện trực tiếp với HR giúp mình biết doanh nghiệp đang cần gì ở một kỹ sư cloud mới ra trường.
 
 ---
@@ -55,7 +55,7 @@ Trong thời gian thực tập, mình tham gia 3 sự kiện, đều tổ chức
 - Là nơi giao lưu của cộng đồng Builder, chia sẻ kinh nghiệm học và làm trên AWS.
 
 **Cảm nghĩ và bài học:**
-- Nghe các phần mổ xẻ thực chiến giúp mình thấy cách người đi làm chọn dịch vụ: luôn bắt đầu từ bài toán, chi phí và vận hành chứ không bắt đầu từ công nghệ. Nhóm mình áp dụng khi chọn kiến trúc serverless cho shop-ai và tính chi phí bằng AWS Pricing Calculator ngay từ đầu.
+- Nghe các phần mổ xẻ thực chiến giúp mình thấy cách người đi làm chọn dịch vụ: luôn bắt đầu từ bài toán, chi phí và vận hành chứ không bắt đầu từ công nghệ. Nhóm mình áp dụng khi chọn kiến trúc serverless cho Black Magic và tính chi phí bằng AWS Pricing Calculator ngay từ đầu.
 - Được gặp và nói chuyện với các bạn Builder khác cho mình thêm động lực, và học được cách các nhóm khác chia việc, viết tài liệu, review code.
 - Mình nhận ra cộng đồng là một phần của việc học: hỏi đúng chỗ, chia sẻ lại những gì mình làm được (ví dụ qua các bài blog trên nhóm AWS Study Group).
 
@@ -83,7 +83,7 @@ Trong thời gian thực tập, mình tham gia 3 sự kiện, đều tổ chức
 
 **Cảm nghĩ và bài học:**
 - Được nghe trực tiếp CTO của Amazon là trải nghiệm đáng nhớ nhất trong kỳ thực tập. Những ý ông nói rất gần với những gì nhóm đang làm:
-  - **Thiết kế để chịu lỗi:** đơn hàng của shop-ai đi qua hàng đợi SQS có DLQ, nên worker lỗi cũng không mất đơn.
+  - **Thiết kế để chịu lỗi:** đơn hàng của Black Magic đi qua hàng đợi SQS có DLQ, nên worker lỗi cũng không mất đơn.
   - **Diễn tập thật:** nhóm đã diễn tập khôi phục bảng DynamoDB bằng PITR trên staging, và cố tình làm hỏng trigger thu hồi phiên để xem hệ thống phản ứng ra sao.
   - **Đo phần đuôi:** nhóm đo p95 khi load test bằng k6 thay vì chỉ nhìn trung bình; sau buổi này mình hiểu vì sao các hệ thống lớn còn đo ở mức cao hơn nữa.
   - **Chịu trách nhiệm với code do AI viết:** nhóm có dùng AI hỗ trợ, nhưng mọi thay đổi đều phải qua review, test và đối chiếu với code thật trước khi merge.

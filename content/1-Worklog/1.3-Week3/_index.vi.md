@@ -8,7 +8,7 @@ pre: " <b> 1.3. </b> "
 
 ### Mục tiêu tuần 3:
 
-* Khởi động dự án nhóm shop-ai (shop linh kiện serverless có gợi ý mua kèm): chốt kế hoạch, phân vai, quy trình làm việc.
+* Khởi động dự án nhóm Black Magic (shop linh kiện serverless có gợi ý mua kèm): chốt kế hoạch, phân vai, quy trình làm việc.
 * Dựng nền tảng: repo GitHub có CI; tài khoản AWS sẵn sàng deploy bằng code (CDK) và deploy tự động không cần access key (OIDC).
 * Làm module mẫu đầu tiên chạy thật trên AWS để cả nhóm làm theo.
 

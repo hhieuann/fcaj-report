@@ -19,6 +19,8 @@ chapter: false
 
 &emsp; **Ngành:** Kỹ thuật phần mềm
 
+&emsp; **Lớp:** FCAJ - FPT - Season 4
+
 &emsp; **Công ty thực tập:** Công ty TNHH Amazon Web Services Việt Nam
 
 &emsp; **Vị trí thực tập:** Thực tập sinh First Cloud AI Journey (FCAJ)

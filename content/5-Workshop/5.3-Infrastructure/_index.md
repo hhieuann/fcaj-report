@@ -6,7 +6,7 @@ chapter: false
 pre: " <b> 5.3. </b> "
 ---
 
-This chapter deploys all of shop-ai to your sandbox with AWS CDK: one command creates the DynamoDB tables, Lambda functions, HTTP API, Cognito, queues, S3 bucket and CloudFront. You then open the web app, sign up, and check the security headers that CloudFront adds. The last two sections are further reading about things that exist only in the team's environments: AWS WAF in prod, and CI/CD with GitHub Actions without access keys.
+This chapter deploys all of Black Magic to your sandbox with AWS CDK: one command creates the DynamoDB tables, Lambda functions, HTTP API, Cognito, queues, S3 bucket and CloudFront. You then open the web app, sign up, and check the security headers that CloudFront adds. The last two sections are further reading about things that exist only in the team's environments: AWS WAF in prod, and CI/CD with GitHub Actions without access keys.
 
 #### Goals
 

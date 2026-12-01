@@ -6,7 +6,7 @@ chapter: false
 pre: " <b> 5.2. </b> "
 ---
 
-Chương này chuẩn bị mọi thứ trước khi deploy shop-ai: tài khoản AWS, công cụ trên máy, mã nguồn, CDK bootstrap, budget cảnh báo và khoá HMAC. Cuối chương là **chi phí dự kiến**, tính bằng AWS Pricing Calculator và đối chiếu với hoá đơn thật của nhóm.
+Chương này chuẩn bị mọi thứ trước khi deploy Black Magic: tài khoản AWS, công cụ trên máy, mã nguồn, CDK bootstrap, budget cảnh báo và khoá HMAC. Cuối chương là **chi phí dự kiến**, tính bằng AWS Pricing Calculator và đối chiếu với hoá đơn thật của nhóm.
 
 #### Mục tiêu
 
@@ -95,7 +95,7 @@ AWS gửi email khi chi phí thật vượt 85% và 100% ngưỡng, và khi chi 
 
 ### 5.2.6. Tạo khoá HMAC cho dữ liệu hành vi
 
-shop-ai không lưu `userId` thật trong bảng sự kiện dùng để gợi ý. Lambda băm `userId` bằng HMAC-SHA256 với một khoá bí mật, đặt trong SSM Parameter Store tại `/shop/<môi trường>/events/hmac-key`. Khoá này **không nằm trong CDK** (không để bí mật trong mã nguồn), nên phải tạo bằng tay một lần trước khi deploy. Sandbox dùng môi trường `sbx`.
+Black Magic không lưu `userId` thật trong bảng sự kiện dùng để gợi ý. Lambda băm `userId` bằng HMAC-SHA256 với một khoá bí mật, đặt trong SSM Parameter Store tại `/shop/<môi trường>/events/hmac-key`. Khoá này **không nằm trong CDK** (không để bí mật trong mã nguồn), nên phải tạo bằng tay một lần trước khi deploy. Sandbox dùng môi trường `sbx`.
 
 Kiểm tra khoá đã có chưa:
 
@@ -129,7 +129,7 @@ Nhóm lập bản ước tính trên **AWS Pricing Calculator** cho kịch bản
 
 **Link bản ước tính:** https://calculator.aws/#/estimate?id=0798eb584d82c280a557b96fbf3c8fbe695a6ca0
 
-![Bản ước tính shop-ai trên AWS Pricing Calculator: $24,86/tháng, 14 dịch vụ](5.2-1-pricing-calculator.png)
+![Bản ước tính Black Magic trên AWS Pricing Calculator: $24,86/tháng, 14 dịch vụ](5.2-1-pricing-calculator.png)
 
 Giả định lưu lượng:
 
@@ -166,7 +166,7 @@ Calculator **không tự trừ** Free Tier của CloudFront (1 TB và 10 triệu
 Khi tự nhập lại trên Calculator, chú ý 3 giá trị mặc định làm sai kết quả:
 
 - **DynamoDB** mặc định bật *provisioned capacity* (khoảng $30/tháng cộng $205 trả trước). Tắt nó, bật *on-demand capacity*.
-- **Cognito** mặc định bật *Advanced security features* (khoảng $100/tháng với 2.000 MAU). shop-ai không dùng, chọn *Disabled*.
+- **Cognito** mặc định bật *Advanced security features* (khoảng $100/tháng với 2.000 MAU). Black Magic không dùng, chọn *Disabled*.
 - **SNS, EventBridge Scheduler** mặc định tính theo "million per month", và ô số không nhận số lẻ. Đổi đơn vị sang "per month" rồi nhập 300, 30.
 
 #### Đối chiếu với hoá đơn thật
@@ -187,4 +187,4 @@ Số thật khớp với ước tính: với lưu lượng demo, **WAF gần nh�
 
 ---
 
-Xong phần chuẩn bị. Chương 5.3 deploy hạ tầng shop-ai lên sandbox bằng CDK.
+Xong phần chuẩn bị. Chương 5.3 deploy hạ tầng Black Magic lên sandbox bằng CDK.

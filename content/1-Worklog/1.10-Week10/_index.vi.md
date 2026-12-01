@@ -37,7 +37,7 @@ pre: " <b> 1.10. </b> "
   * Tài khoản thiếu khoá HMAC `/shop/sbx/events/hmac-key` nên tin `PURCHASE` vào DLQ. Tạo khoá, redrive DLQ, thêm bước tạo khoá vào `infra/README.md` (#463).
 * **Review PR L9 của Nhân (#464):** trigger Post confirmation chỉ gọi `AdminUserGlobalSignOut` khi đặt lại mật khẩu, IAM đúng một quyền; approve. Lưu ý trigger chạy sau khi mật khẩu đã đổi, nhờ Nhân thử trường hợp lỗi trên dev.
 * **Workshop:**
-  * Chốt viết thành lab để người đọc tự deploy shop-ai bằng CDK, cả nhóm viết một bản chung; soạn dàn ý 7 chương, hạn bản nháp khoảng 24/11.
+  * Chốt viết thành lab để người đọc tự deploy Black Magic bằng CDK, cả nhóm viết một bản chung; soạn dàn ý 7 chương, hạn bản nháp khoảng 24/11.
   * Chi phí: nhập 14 dịch vụ vào AWS Pricing Calculator theo cấu hình thật trong code, tổng **$24,86/tháng**; CloudFront nằm trong Free Tier nên chi phí thật khoảng $17,5/tháng, chủ yếu là WAF. Ghi lại 3 giá trị mặc định dễ làm sai số (DynamoDB provisioned, Cognito Advanced security, đơn vị của SNS/EventBridge).
   * Viết chương 5.6 Kiểm thử và vận hành, 5.2 Chuẩn bị, 5.3 Triển khai hạ tầng (song ngữ, đã lên site); kiểm trên sandbox thật: đủ header bảo mật, `/api/v1/products` trả 200, `/api/v1/me` chưa đăng nhập trả 401.
   * Dọn thật sandbox và viết chương 5.7 Dọn dẹp tài nguyên: `cdk destroy` khoảng 5 phút; xoá 5 log group còn sót và khoá HMAC; kiểm tra không còn bảng, bucket, user pool, stack. Chụp ảnh, cắt bỏ phần có account ID.
