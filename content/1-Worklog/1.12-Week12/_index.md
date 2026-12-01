@@ -17,6 +17,7 @@ pre: " <b> 1.12. </b> "
 | Day | Task | Start Date | Completion Date | Reference Material |
 |-----|------|------------|-----------------|--------------------|
 | 2 | - Worked at the office <br> - Replaced the diagram image on the Proposal and 5.1 with the team's hand-drawn one <br> - **Released `v1.1.0` to prod:** <br>&emsp; + Cut `release/v1.1.0`, staging green <br>&emsp; + PR #584, tag, deploy (Hoàng approved) <br>&emsp; + Checked prod <br> - Merged 3 Dependabot PRs <br> - Self-Assessment, Feedback and phone number on the site <br> - Checked Nhân's diagram with the image bucket, replaced the submission file and site images <br> - **Submitted the Workshop on the FCAJ Portal** <br> - Resubmitted the FCAJ Submission (attempt 2 of 3) with the new diagram | 30/11/2026 | 30/11/2026 | [Amazon S3 presigned POST](https://docs.aws.amazon.com/AmazonS3/latest/API/sigv4-HTTPPOSTConstructPolicy.html) <br> [GitHub deployment environments](https://docs.github.com/en/actions/managing-workflow-runs-and-deployments/managing-deployments/managing-environments-for-deployment) |
+| 3 | - Renamed the project to Black Magic across the report (Hoàng's suggestion) <br> - Added the class FCAJ - FPT - Season 4 and a profile photo to the first page | 01/12/2026 | 01/12/2026 | [Hugo content organization](https://gohugo.io/content-management/organization/) |
 
 ### Work details:
 
@@ -35,6 +36,11 @@ pre: " <b> 1.12. </b> "
 * **Diagram with the image bucket (drawn by Nhân by hand):** checked the new file: 238/240 cells have draw.io-generated IDs (the other 2 are the root cells `0`, `1`); it has the second S3 icon "Product images, OAC", the CloudFront arrow `/product-images/*, OAC`, the `catalog-admin` box linked to the bucket with "Presigned POST", the browser arrow "Upload image (presigned POST)", and the extra sentence at the end of step 2 (no renumbering); a fresh render shows nothing overlapping. Replaced `black-magic-architecture.xml` (the 28/11 version archived) and the diagram image on the Proposal and 5.1; the summary and 5.1 now describe the image upload in step 2, `catalog-admin` in step 5, `v1.1.0` under releases, and no longer say "released after grading" under future work. Asked Hoàng and Nhân to copy the Proposal and 5.1 again.
 * **Submitted the Workshop on the FCAJ Portal:** name "Black Magic: Serverless e-commerce with AI product recommendations on AWS", report site link, prod link, repo, Event Proof dated 26/09; period 14/09–14/12/2026; Category "Certification Prep" because this term is FPT University's OJT, which needs the certificate. Status Pending Review.
 * **Resubmitted the FCAJ Submission (attempt 2 of 3):** `black-magic-summary.md` and `black-magic-architecture.xml` of 30/11, the diagram with the image bucket, matching prod `v1.1.0`; 1 spare attempt left.
+
+#### Tuesday (01/12/2026)
+
+* **Renamed the project to Black Magic across the report** (Hoàng's suggestion; the team name on the Portal is Black Magic): wrote a script that changes only prose and leaves code blocks, `code`, URLs and link targets, file names, and places that name the repo ("repo shop-ai") untouched; 68 changes in 35 files (Worklog, Proposal, Blogs, Events, Workshop 5.1–5.7, Self-Assessment). Fixed 2 duplicates created by the rename ("Black Magic (Black Magic)"). Kept `shop-ai` in repo links, commands such as `cd shop-ai/data`, stack names and image file names, since changing them would break links or commands. Asked Hoàng to copy the team parts again.
+* **First page:** added the line "Class: FCAJ - FPT - Season 4" under Major and a profile photo (resized to 360×479, 20 KB) under the Student Information heading; checked on GitHub Pages that it shows. The photo is personal, so Hoàng and Nhân do not copy it.
 
 ### Week 12 Achievements:
 

@@ -17,6 +17,7 @@ pre: " <b> 1.12. </b> "
 | Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
 |-----|-----------|--------------|-----------------|----------------|
 | 2 | - Làm việc tại văn phòng <br> - Thay ảnh sơ đồ trên Proposal, 5.1 bằng bản nhóm vẽ tay <br> - **Phát hành `v1.1.0` lên prod:** <br>&emsp; + Cắt `release/v1.1.0`, staging xanh <br>&emsp; + PR #584, tag, deploy (Hoàng duyệt) <br>&emsp; + Kiểm prod <br> - Merge 3 PR Dependabot <br> - Tự đánh giá, Chia sẻ, số điện thoại lên site <br> - Kiểm sơ đồ Nhân thêm bucket ảnh, thay file nộp và ảnh trên site <br> - **Nộp Workshop trên FCAJ Portal** <br> - Nộp lại FCAJ Submission (lần 2/3) với sơ đồ mới | 30/11/2026 | 30/11/2026 | [Amazon S3 presigned POST](https://docs.aws.amazon.com/AmazonS3/latest/API/sigv4-HTTPPOSTConstructPolicy.html) <br> [GitHub deployment environments](https://docs.github.com/en/actions/managing-workflow-runs-and-deployments/managing-deployments/managing-environments-for-deployment) |
+| 3 | - Đổi tên dự án trên báo cáo thành Black Magic (Hoàng đề nghị) <br> - Thêm lớp FCAJ - FPT - Season 4 và ảnh đại diện ở trang đầu | 01/12/2026 | 01/12/2026 | [Hugo content organization](https://gohugo.io/content-management/organization/) |
 
 ### Chi tiết công việc:
 
@@ -35,6 +36,11 @@ pre: " <b> 1.12. </b> "
 * **Sơ đồ có bucket ảnh (Nhân vẽ tay):** kiểm file mới: 238/240 ô có ID do draw.io sinh (2 ô còn lại là ô gốc `0`, `1`); đủ icon S3 thứ hai "Product images, OAC", mũi tên CloudFront `/product-images/*, OAC`, ô `catalog-admin` nối bucket bằng "Presigned POST", mũi tên trình duyệt "Upload image (presigned POST)", câu thêm cuối bước 2 (không đánh lại số); render lại thấy không có gì đè nhau. Thay `black-magic-architecture.xml` (bản 28/11 cất vào archive), ảnh sơ đồ ở Proposal và 5.1; summary và 5.1 thêm đường tải ảnh ở bước 2, `catalog-admin` ở bước 5, `v1.1.0` ở mục phát hành, bỏ câu "phát hành sau khi chấm" ở Future work. Nhắn Hoàng, Nhân chép lại Proposal và 5.1.
 * **Nộp Workshop trên FCAJ Portal:** tên "Black Magic: Serverless e-commerce with AI product recommendations on AWS", link site báo cáo, link prod, repo, Event Proof ngày 26/09; thời gian 14/09–14/12/2026; Category "Certification Prep" vì kỳ này là OJT của trường FPT, cần chứng chỉ. Trạng thái Pending Review.
 * **Nộp lại FCAJ Submission (lần 2/3):** `black-magic-summary.md` và `black-magic-architecture.xml` bản 30/11, sơ đồ có bucket ảnh, khớp prod `v1.1.0`; còn 1 lần dự phòng.
+
+#### Thứ 3 (01/12/2026)
+
+* **Đổi tên dự án thành Black Magic trên báo cáo** (theo đề nghị của Hoàng, tên nhóm trên Portal là Black Magic): viết script chỉ đổi phần chữ, giữ nguyên khối code, `code`, URL và đích link, tên file, và chỗ nói đúng tên repo ("repo shop-ai"); đổi 68 chỗ trên 35 file (Worklog, Proposal, Blogs, Events, Workshop 5.1–5.7, Tự đánh giá). Sửa thêm 2 chỗ bị lặp sau khi đổi ("Black Magic (Black Magic)"). Giữ `shop-ai` ở link repo, lệnh như `cd shop-ai/data`, tên stack và tên file ảnh vì đổi là hỏng link hoặc lệnh. Nhắn Hoàng chép lại phần nhóm.
+* **Trang đầu:** thêm dòng "Lớp: FCAJ - FPT - Season 4" dưới Ngành và ảnh đại diện (thu nhỏ còn 360×479, 20 KB) dưới tiêu đề Thông tin sinh viên; kiểm trên GitHub Pages ảnh hiện đúng. Ảnh là thông tin cá nhân, Hoàng và Nhân không chép.
 
 ### Kết quả đạt được tuần 12:
 
