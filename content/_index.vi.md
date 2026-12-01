@@ -9,6 +9,8 @@ chapter: false
 
 ### Thông tin sinh viên:
 
+<img src="/fcaj-report/images/nguyen-hieu-an.jpg" alt="Ảnh Nguyễn Hiếu An" width="180" style="border-radius:8px;margin:8px 0 12px 1em">
+
 &emsp; **Họ và tên:** Nguyễn Hiếu An
 
 &emsp; **Số điện thoại:** 0886218316

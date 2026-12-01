@@ -9,6 +9,8 @@ chapter: false
 
 ### Student Information:
 
+<img src="/fcaj-report/images/nguyen-hieu-an.jpg" alt="Photo of Nguyen Hieu An" width="180" style="border-radius:8px;margin:8px 0 12px 1em">
+
 &emsp; **Full Name:** Nguyen Hieu An
 
 &emsp; **Phone:** 0886218316
